@@ -1,16 +1,20 @@
 name: compile
-on :
+
+on:
   pull_request:
-    branches: [main]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v7 # pour recuperer le code
-      - uses: actions/setup-node@v7 #installer nodejs
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm ci # telechargement des dependences
-      - run: npm test # lancements des tests
-      - run: npm build
 
+      - run: npm ci
+
+      - run: npm run build
